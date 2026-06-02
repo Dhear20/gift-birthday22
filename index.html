@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang! 🎉</title>
+    <style>
+        /* --- CSS Dasar & Animasi --- */
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Pacifico&display=swap');
+
+        :root {
+            --bg-color: #f7e6ff;
+            --card-bg: #ffffff;
+            --text-color: #5c4d66;
+            --accent-color: #ffb7b2;
+            --btn-color: #ff85a2;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#ffccd5 2px, transparent 2px);
+            background-size: 30px 30px;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 90%;
+            max-width: 400px;
+            height: 85vh;
+            perspective: 1200px;
+        }
+
+        .card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--card-bg);
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(122, 92, 133, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 25px;
+            box-sizing: border-box;
+            transition: all 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* --- Variasi Animasi Slide Utama --- */
+        #slide-0.active { opacity: 1; transform: scale(1); pointer-events: all; z-index: 10; }
+        
+        #slide-aniv { transform: scale(0.5) rotate(10deg); }
+        #slide-aniv.active { opacity: 1; transform: scale(1) rotate(0deg); pointer-events: all; z-index: 10; }
+
+        #slide-1 { transform: translateX(100%); }
+        #slide-1.active { opacity: 1; transform: translateX(0); pointer-events: all; z-index: 10; }
+
+        #slide-2 { transform: rotateY(-180deg); backface-visibility: hidden; }
+        #slide-2.active { opacity: 1; transform: rotateY(0deg); pointer-events: all; z-index: 10; }
+
+        #slide-3 { transform: translateY(-100vh); }
+        #slide-3.active { opacity: 1; transform: translateY(0); pointer-events: all; z-index: 10; }
+
+        #slide-4 { transform: scale(0.2) rotate(-20deg); }
+        #slide-4.active { opacity: 1; transform: scale(1) rotate(0deg); pointer-events: all; z-index: 10; }
+
+        #slide-5 { transform: translateY(100vh); }
+        #slide-5.active { opacity: 1; transform: translateY(0); pointer-events: all; z-index: 10; }
+
+        #slide-6 { transform: scale(1.5); }
+        #slide-6.active { opacity: 1; transform: scale(1); pointer-events: all; z-index: 10; }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: var(--btn-color);
+            font-size: 2.1rem;
+            margin: 0 0 10px 0;
+        }
+
+        p {
+            color: var(--text-color);
+            font-size: 1rem;
+            line-height: 1.5;
+            margin: 0 0 15px 0;
+            font-weight: 600;
+        }
+
+        /* --- Input Desain Kalender --- */
+        .date-picker-box {
+            background: #fff0f5;
+            padding: 15px;
+            border-radius: 20px;
+            border: 2px dashed #ffb7b2;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .date-picker-box input[type="date"] {
+            border: none;
+            background: white;
+            padding: 12px;
+            border-radius: 12px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.1rem;
+            color: var(--text-color);
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* --- Elemen Foto & Video --- */
+        .photo-frame, .video-frame {
+            background: #fff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            border: 2px solid #ffccd5;
+            box-sizing: border-box;
+        }
+
+        /* Foto Kreator di atas Kuis */
+        .creator-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50% !important;
+            object-fit: cover;
+            border: 3px solid var(--btn-color);
+            margin-bottom: 10px;
+            animation: floatAnim 3s ease-in-out infinite;
+        }
+
+        @keyframes floatAnim {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* --- AREA SLIDER FOTO PORTRAIT --- */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            margin: 5px 0 15px 0;
+            overflow: hidden;
+            display: block;
+        }
+
+        .slider-track {
+            display: block;
+            white-space: nowrap;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+
+        .slide-item {
+            display: inline-block;
+            width: 100%;
+            height: 100%;
+            vertical-align: top;
+            box-sizing: border-box;
+            padding: 0 10px;
+        }
+
+        /* Ukuran Frame Polaroid Portrait */
+        .slide-item .photo-frame {
+            width: 170px;
+            height: 280px;
+            margin: 0 auto;
+            transform: rotate(0deg);
+            padding: 8px 8px 35px 8px;
+        }
+
+        .slide-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        /* Tombol Panah Slider */
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid var(--accent-color);
+            color: var(--btn-color);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 15;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            font-weight: bold;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .slider-btn:active { transform: translateY(-50%) scale(0.9); }
+        .slider-btn.prev { left: 15px; }
+        .slider-btn.next { right: 15px; }
+
+        /* --- Frame Video Portrait --- */
+        .video-frame {
+            width: 170px;
+            height: 260px;
+            transform: rotate(2deg);
+            border-color: #caf0f8;
+            margin: 5px 0 20px 0;
+            padding: 8px 8px 20px 8px;
+        }
+
+        .video-frame video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+
+        /* --- Kuis Paksa --- */
+        .quiz-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            position: relative;
+        }
+
+        .btn-wrong {
+            background-color: #ffccd5;
+            color: #ff4d6d;
+            border: 2px dashed #ff4d6d;
+            padding: 12px;
+            font-size: 1rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: bold;
+        }
+
+        .btn-correct {
+            background: linear-gradient(135deg, #a8ffb2, #4ade80);
+            color: #1e4620;
+            border: none;
+            padding: 12px;
+            font-size: 1.1rem;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 5;
+        }
+
+        /* --- INTERAKTIF BUTTON STYLE --- */
+        button.btn-next {
+            background: linear-gradient(135deg, #ff9aa2, var(--btn-color));
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 133, 162, 0.4);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button.btn-next:hover, .btn-correct:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 133, 162, 0.6);
+        }
+        
+        button.btn-next:active, .btn-correct:active {
+            transform: scale(0.98);
+        }
+
+        /* --- Tiup Lilin --- */
+        .cake-container { font-size: 4rem; position: relative; cursor: pointer; margin: 15px 0; }
+        .candle { position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-size: 1.5rem; }
+
+        @keyframes shake {
+            0%, 100% { transform: translate(0, 0); }
+            20%, 60% { transform: translate(-5px, 5px); }
+            40%, 80% { transform: translate(5px, -5px); }
+        }
+
+        .hearts { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+        .heart { position: absolute; animation: fly 4s linear infinite; opacity: 0; }
+        @keyframes fly {
+            0% { bottom: -10%; opacity: 1; transform: translateX(0); }
+            100% { bottom: 110%; opacity: 0; transform: translateX(-30px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts" id="hearts-container"></div>
+
+    <div class="container" id="main-container">
+        
+        <div class="card active" id="slide-0">
+            <h1>BirthdayGift🎁</h1>
+            <p>Ketuk tombol di bawah, ada paket kejutan spesial yang dateng buat kamu hari ini!</p>
+            <button class="btn-next" onclick="startGift()">Buka Kadonya 💝</button>
+            <audio id="bg-music" loop><source src="musikk.mp3" type="audio/mpeg"></audio>
+        </div>
+
+        <div class="card" id="slide-aniv">
+            <h1>Eitss, Sebentar! 🔒</h1>
+            <p>Sebelum suratnya terbuka, uji ingatan dulu dong. Kapan tanggal anniversary kita?</p>
+            <div class="date-picker-box">
+                <input type="date" id="aniv-date" onchange="checkAnniversary()">
+            </div>
+            <p id="aniv-feedback" style="font-weight: bold; font-size: 1rem; min-height: 24px; color: #ff4d6d;"></p>
+            <button class="btn-next" id="btn-next-aniv" onclick="goToNextFromAniv()" style="display: none;">Masuk ke Surat 🔓</button>
+        </div>
+
+        <div class="card" id="slide-1">
+            <h1>Happy Birthday! 🎉</h1>
+            <p>Selamat bertambah usia cintaku! Semoga makin keren, makin bahagia sama aku, dan dilancarkan semua urusannya.<br><br><i>From pacar kamu yang cantik.</i></p>
+            <button class="btn-next" onclick="nextSlide(1)">Lanjut 👉</button>
+        </div>
+
+        <div class="card" id="slide-2">
+            <img src="aku.jpg" alt="Aku" class="creator-photo">
+            <h1>Pertanyaan Penting! 🤨</h1>
+            <p id="quiz-text">Apakah kamu menyayangi orang cantikk di atas yang bikin website ini?</p>
+            <div class="quiz-box">
+                <button class="btn-correct" onclick="quizRightAnswer()">Iyaa banget! ❤️</button>
+                <button class="btn-wrong" id="wrong-btn" onclick="quizWrongAnswer()">Enggak wkwk 😜</button>
+            </div>
+            <p id="quiz-feedback" style="margin-top: 10px; font-weight: bold; color: var(--btn-color);"></p>
+            <button class="btn-next" id="next-quiz-btn" onclick="nextSlide(2)" style="display: none; margin-top: 10px;">Hehe lanjut! 👉</button>
+        </div>
+
+        <div class="card" id="slide-3">
+            <h1>Our Memories 📸</h1>
+            <p>Geser panahnya buat lihat foto kenangan lucu kita ya!</p>
+            
+            <div class="slider-container">
+                <button class="slider-btn prev" onclick="moveSlide(-1)">◀</button>
+                <button class="slider-btn next" onclick="moveSlide(1)">▶</button>
+                
+                <div class="slider-track" id="photo-track">
+                    <div class="slide-item">
+                        <div class="photo-frame"><img src="foto1.jpg" alt="Memori 1"></div>
+                    </div>
+                    <div class="slide-item">
+                        <div class="photo-frame"><img src="foto2.jpg" alt="Memori 2"></div>
+                    </div>
+                    <div class="slide-item">
+                        <div class="photo-frame"><img src="foto3.jpg" alt="Memori 3"></div>
+                    </div>
+                    <div class="slide-item">
+                        <div class="photo-frame"><img src="foto4.jpg" alt="Memori 4"></div>
+                    </div>
+                    <div class="slide-item">
+                        <div class="photo-frame"><img src="foto5.jpg" alt="Memori 5"></div>
+                    </div>
+                    <div class="slide-item">
+                        <div class="photo-frame"><img src="foto6.jpg" alt="Memori 6"></div>
+                    </div>
+                    <div class="slide-item">
+                        <div class="photo-frame"><img src="foto7.jpg" alt="Memori 7"></div>
+                    </div>
+                    <div class="slide-item">
+                        <div class="photo-frame"><img src="foto8.jpg" alt="Memori 8"></div>
+                    </div>
+                    <div class="slide-item">
+                        <div class="photo-frame"><img src="foto9.jpg" alt="Memori 9"></div>
+                    </div>
+                    <div class="slide-item">
+                        <div class="photo-frame"><img src="foto10.jpg" alt="Memori 10"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-next" onclick="nextSlide(3)">Ada videonya juga loh 🎬</button>
+        </div>
+
+        <div class="card" id="slide-4">
+            <h1>Our Story 🎬</h1>
+            <p>Setiap detiknya berharga...</p>
+            <div class="video-frame">
+                <video id="memory-video" controls>
+                    <source src="vid.MOV" type="video/mp4">
+                    Browser kamu tidak mendukung pemutar video.
+                </video>
+            </div>
+            <button class="btn-next" onclick="nextSlide(4)">Tiup Lilin 🎂</button>
+        </div>
+
+        <div class="card" id="slide-5">
+            <h1>Tiup Lilinnya! 🎂</h1>
+            <p>Make a wish dulu... Terus **KLIK LILINNYA** buat niup!</p>
+            <div class="cake-container" onclick="blowCandle()">
+                <div class="candle" id="flame">🔥</div>🎂
+            </div>
+            <p id="cake-status" style="font-weight: bold; color: #ff85a2;"></p>
+            <button class="btn-next" id="next-cake-btn" onclick="nextSlide(5)" style="display: none;">Harapan Terakhir ✨</button>
+        </div>
+
+        <div class="card" id="slide-6">
+            <h1>Selesai 🥳</h1>
+            <p>Semoga semua impianmu terwujud. Jangan lupa traktiran makan eskrim ya! 🍫</p>
+            <button class="btn-next" onclick="location.reload()">Lihat Lagi 🔄</button>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const music = document.getElementById('bg-music');
+        let wrongClickCount = 0;
+        let buttonScale = 1;
+        
+        // Pengaturan Variabel Slider 10 Foto
+        let photoIndex = 0;
+        const totalPhotos = 10; 
+
+        function startGift() {
+            music.volume = 0.4;
+            music.play().catch(e => console.log("Musik tertahan browser"));
+            document.getElementById('slide-0').classList.remove('active');
+            document.getElementById('slide-aniv').classList.add('active');
+            createFallingEffects();
+        }
+
+        function moveSlide(direction) {
+            photoIndex += direction;
+            if (photoIndex < 0) {
+                photoIndex = 0;
+            } else if (photoIndex >= totalPhotos) {
+                photoIndex = totalPhotos - 1;
+            }
+            const track = document.getElementById('photo-track');
+            track.style.transform = `translateX(-${photoIndex * 100}%)`;
+        }
+
+        function checkAnniversary() {
+            const inputDate = document.getElementById('aniv-date').value;
+            const feedback = document.getElementById('aniv-feedback');
+            const nextBtn = document.getElementById('btn-next-aniv');
+            const container = document.getElementById('main-container');
+
+            if (inputDate === "2022-06-10") {
+                feedback.style.color = "#4ade80";
+                feedback.innerText = "Yeeeay bener banget! Memori kamu emang juara! ✨❤️";
+                nextBtn.style.display = "inline-block";
+            } else {
+                feedback.style.color = "#ff4d6d";
+                const wrongPhrases = [
+                    "Yakin lupa? Coba ingat-ingat lagi... 🥺",
+                    "Duh salah, coba tanya hati kecilmu dulu hwhw 😜",
+                    "Zonk! Salah tanggal nih, awas yaa! 😤",
+                    "Hayo, tanggal berapa? Jangan tebak-tebakan yaa!"
+                ];
+                feedback.innerText = wrongPhrases[Math.floor(Math.random() * wrongPhrases.length)];
+                nextBtn.style.display = "none";
+                container.style.animation = 'shake 0.3s ease';
+                setTimeout(() => { container.style.animation = ''; }, 300);
+            }
+        }
+
+        function goToNextFromAniv() {
+            document.getElementById('slide-aniv').classList.remove('active');
+            document.getElementById('slide-1').classList.add('active');
+        }
+
+        function nextSlide(currentIndex) {
+            document.getElementById('slide-' + currentIndex).classList.remove('active');
+            if (currentIndex === 4) {
+                document.getElementById('memory-video').pause();
+            }
+            let nextIndex = currentIndex + 1;
+            const nextSlideEl = document.getElementById('slide-' + nextIndex);
+            if(nextSlideEl) nextSlideEl.classList.add('active');
+        }
+
+        function quizWrongAnswer() {
+            wrongClickCount++;
+            buttonScale += 0.4;
+            const wrongBtn = document.getElementById('wrong-btn');
+            const container = document.getElementById('main-container');
+            
+            wrongBtn.style.transform = `scale(${buttonScale})`;
+            const funnyTexts = ["Ehh salah pencet ya?", "Harus jawab iya! 😜", "Gak bisa diklik wkwk", "MENYERAHLAH!", "KLIK YANG HIJAU KAK!"];
+            wrongBtn.innerText = funnyTexts[Math.min(wrongClickCount - 1, funnyTexts.length - 1)];
+            
+            container.style.animation = 'shake 0.3s ease';
+            setTimeout(() => { container.style.animation = ''; }, 300);
+
+            if(wrongClickCount >= 3) {
+                wrongBtn.style.backgroundColor = '#ff4d6d';
+                wrongBtn.style.color = '#ffffff';
+            }
+        }
+
+        function quizRightAnswer() {
+            document.getElementById('quiz-feedback').innerText = "Nah gitu dong! Pilihan yang sangat cerdas mwahahaha 👑";
+            document.getElementById('wrong-btn').style.display = 'none';
+            document.getElementById('next-quiz-btn').style.display = 'inline-block';
+        }
+
+        function blowCandle() {
+            const flame = document.getElementById('flame');
+            if(flame && flame.style.display !== 'none') {
+                flame.innerText = '💨';
+                setTimeout(() => { flame.style.display = 'none'; }, 300);
+                document.getElementById('cake-status').innerText = "Yeeay! Selamat Ulang Tahun! 🎉";
+                document.getElementById('next-cake-btn').style.display = 'inline-block';
+                for(let i=0; i<25; i++) { spawnSingleElement(['🎉', '✨', '💖', '🍿']); }
+            }
+        }
+
+        function createFallingEffects() {
+            const container = document.getElementById('hearts-container');
+            const elements = ['❤️', '💖', '✨', '⭐', '🎈'];
+            setInterval(() => {
+                const item = document.createElement('div');
+                item.classList.add('heart');
+                item.innerText = elements[Math.floor(Math.random() * elements.length)];
+                item.style.left = Math.random() * 100 + 'vw';
+                item.style.fontSize = Math.random() * 15 + 15 + 'px';
+                item.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                container.appendChild(item);
+                setTimeout(() => { item.remove(); }, 4000);
+            }, 400);
+        }
+
+        function spawnSingleElement(arrayEmoji) {
+            const container = document.getElementById('hearts-container');
+            const item = document.createElement('div');
+            item.classList.add('heart');
+            item.innerText = arrayEmoji[Math.floor(Math.random() * arrayEmoji.length)];
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.bottom = '0px';
+            item.style.fontSize = '25px';
+            item.style.animationDuration = '2s';
+            container.appendChild(item);
+            setTimeout(() => { item.remove(); }, 2000);
+        }
+    </script>
+</body>
+</html>
